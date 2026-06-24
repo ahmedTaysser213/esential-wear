@@ -3,21 +3,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Date</title>
+    <title>Streetwear Essentials Portal</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-  <div id="container">
-    <h1 id="heads">Would you go on a date with me?</h1>
-    <img id="please" src="please.gif">
-    <div class="buttons">
-        <button id="yes">Yes</button>
-        <button id="no">No</button>
-         <input type="date" id="datePicker">
-    </div>
-</div>
 
-<script src="index.js"></script>
+    <nav>
+        <ul>
+            <li><a href="#" class="nav-link" data-target="home-section">Home</a></li>
+            <li><a href="#" class="nav-link" data-target="about-section">About</a></li>
+            <li><a href="#" class="nav-link" data-target="contact-section">Contact</a></li>
+            <li><a href="#" class="nav-link" data-target="services-section">Services</a></li>
+            <li class="theme-toggle-li">
+                <button id="theme-toggle">🌙</button>
+            </li>
+        </ul>
+    </nav>
+
+    <main id="home-section" class="page-section">
+        
+        <h2>Essential Wear</h2>
+        <p>Premium modern style aesthetics curated for daily wear.</p>
+
+        <input type="text" id="searchbar" placeholder="Search product drops...">
+
+        <section class="products">
+            
+            <div class="product-card" data-name="Charcoal Essential Crew">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500&auto=format&fit=crop&q=80" alt="Charcoal Essential Crew">
+                </div>
+                <div class="product-info">
+                    <h3>Charcoal Essential Crew</h3>
+                    <p class="price">$35.00</p>
+                    <div class="action-buttons">
+                        <button class="wishlist-btn">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Oceanic Blue Graphic Tee">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=500&auto=format&fit=crop&q=80" alt="Oceanic Blue Graphic Tee">
+                </div>
+                <div class="product-info">
+                    <h3>Oceanic Blue Graphic Tee</h3>
+                    <p class="price">$35.00</p>
+                    <div class="action-buttons">
+                        <button class="wishlist-btn">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Olive Vintage Logo Shirt">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=500&auto=format&fit=crop&q=80" alt="Olive Vintage Logo Shirt">
+                </div>
+                <div class="product-info">
+                    <h3>Olive Vintage Logo Shirt</h3>
+                    <p class="price">$35.00</p>
+                    <div class="action-buttons">
+                        <button class="wishlist-btn">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <section id="about-section" class="page-section hidden-section">
+        <div class="section-content">
+            <h2>About Our Studio</h2>
+            <p>We build limited-run premium designs utilizing tailored canvas blocks and sustainably gathered raw materials.</p>
+        </div>
+    </section>
+
+    <section id="contact-section" class="page-section hidden-section">
+        <div class="section-content">
+            <h2>Get In Touch</h2>
+            <p>Our global fulfillment support desk handles operational inquiries instantly via: concierge@apparel.internal</p>
+        </div>
+    </section>
+
+    <section id="services-section" class="page-section hidden-section">
+        <div class="section-content">
+            <h2>Global Services</h2>
+            <p>Offering fast door-to-door couriered express distribution tracks with automated tracking updates.</p>
+        </div>
+    </section>
+
+    <button id="cart">
+        🛒 <span id="cart-count">0</span>
+    </button>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Cart Inventory</h3>
+            <button id="close-cart">✕</button>
+        </div>
+        <div id="cart-items-list" class="cart-items-list">
+            <p class="empty-msg">Your active shopping cart is empty.</p>
+        </div>
+    </div>
+
+    <div id="toast-notification" class="toast">Successfully Added to System!</div>
+
+    <script src="index.js"></script>
 </body>
 </html>

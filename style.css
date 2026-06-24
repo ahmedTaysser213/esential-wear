@@ -1,112 +1,483 @@
+/* Core Structural Base Style Configurations */
 html {
     scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
-    height: 100vh;
+    padding: 0;
+    background: linear-gradient(to right, #1a202c, #222731);
+    color: #f3f4f6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Master Fixed/Sticky Header Nav Layout Properties */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav ul {
     display: flex;
+    list-style: none;
+    text-decoration: none;
+    align-items: center;
+    font-size: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 12px 40px;
+    background-color: #1a202c;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    margin: 0;
+    transition: background-color 0.4s ease;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #cbd5e0;
+    margin-right: 30px;
+    transition: color 0.4s ease, transform 0.2s ease;
+    display: inline-block;
+}
+
+nav ul li a:hover {
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+/* Dynamic Routing Target Component Display Configurations */
+.page-section {
+    transition: opacity 0.3s ease;
+}
+
+.hidden-section {
+    display: none !important;
+}
+
+.section-content {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+/* Base Typographical Elements Alignment Updates */
+h2 {
+    color: #e4e4e4;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 0;
+    font-size: 80px;
+    display: block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+p {
+    color: #646464;
+    text-align: center;
+    margin-top: 0;
+    font-size: 25px;
+    display: block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Main Native Filter Component Style Properties */
+#searchbar {
+    display: block;
+    margin: 30px auto;
+    padding: 12px 24px;
+    width: 800px;
+    max-width: 90%;
+    font-size: 20px;
+    border: 1px solid #4a5568;
+    border-radius: 30px;
+    background-color: #2d3748;
+    color: #f3f4f6;
+    outline: none;
+    transition: width 0.2s ease, border-color 0.2s ease, background-color 0.4s ease, color 0.4s ease;
+}
+
+#searchbar:focus {
+    border-color: #cbd5e0;
+    width: 850px;
+}
+
+/* Dark Mode Button Interface Adjustments */
+.theme-toggle-li {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
+#theme-toggle {
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 28px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    align-items: center;
-
-    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-    font-family: Arial, sans-serif;
-
-    transition: background 0.6s ease;
-    overflow: hidden;
+    transition: transform 0.2s ease;
+    color: #cbd5e0;
 }
 
-body.explosion {
-    animation: shake 0.1s infinite;
-    background: black !important;
+#theme-toggle:hover {
+    transform: scale(1.15);
+    color: #ffffff;
 }
 
-@keyframes shake {
-    0% { transform: translate(2px, 2px) rotate(0deg); }
-    25% { transform: translate(-2px, 2px) rotate(-1deg); }
-    50% { transform: translate(2px, -2px) rotate(1deg); }
-    75% { transform: translate(-2px, -2px) rotate(0deg); }
-    100% { transform: translate(2px, 2px) rotate(-1deg); }
+#theme-toggle:active {
+    transform: scale(0.85); 
 }
 
-#container {
-    height: 70%;
-    width: 70%;
-    max-width: 600px;
-    padding: 20px;
-
-    background: rgba(252, 222, 255, 0.85);
-    border-radius: 16px;
-    box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
-    backdrop-filter: blur(6px);
-
-    position: relative;
-    overflow: hidden;
-
+/* Bottom Left Screen Placement Fixed Action Cart Button */
+#cart {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 2000;
+    background: #1a202c;
+    border: 1px solid #4a5568;
+    outline: none;
+    cursor: pointer;
+    font-size: 28px;
+    padding: 16px;
     display: flex;
-    flex-direction: column;
     align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #cbd5e0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+#cart:hover {
+    transform: scale(1.15);
+    color: #ffffff;
+    border-color: #cbd5e0;
+}
+
+#cart:active {
+    transform: scale(0.85); 
+}
+
+#cart-count {
+    background-color: #e53e3e;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 8px;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+}
+
+/* Products Gallery CSS Grid Layout Section Definitions */
+.products {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 30px;
-
-    transition: transform 0.5s ease, opacity 0.5s ease;
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
-h1 {
-    font-size: 2.2rem;
-    color: #333;
-    text-align: center;
-    margin: 0;
-}
-
-.buttons {
+.product-card {
+    background-color: #1e2530;
+    border: 1px solid #2d3748;
+    border-radius: 16px;
+    width: 350px;
     display: flex;
-    gap: 120px;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-#yes, #no {
-    background: #ff6b81;
-    color: white;
-    padding: 18px 24px;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    font-size: 1.2rem;
-    transition: all 0.25s ease;
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: #4a5568;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
-#no {
-    background: #ff4d6d;
-}
-
-#yes:hover, #no:hover {
-    transform: scale(1.08);
-    filter: brightness(1.1);
-}
-
-#yes:active, #no:active {
-    transform: scale(0.95);
-}
-
-#please {
-    border-radius: 12px;
-    cursor: pointer;
-    width: 30%;
-    transition: all 0.4s ease;
-}
-
-#datePicker {
-    padding: 12px 14px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.4);
-    font-size: 1rem;
+.image-container {
+    background-color: #f3f4f6;
+    height: 350px;
     width: 100%;
-    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
 
-    background: rgba(255,255,255,0.7);
-    backdrop-filter: blur(8px);
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
 
-    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+.product-card:hover .image-container img {
+    transform: scale(1.05);
+}
 
+.product-info {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.product-info h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #f3f4f6;
+    margin: 0 0 12px 0;
+}
+
+.product-info .price {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #f6ad55;
+    margin: 0 0 20px 0;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+}
+
+/* Card Control Button States and Animations */
+.wishlist-btn {
+    background: transparent;
+    border: 1px solid #4a5568;
+    border-radius: 8px;
+    color: #cbd5e0;
+    cursor: pointer;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.wishlist-btn:hover {
+    color: #fc8181;
+    border-color: #fc8181;
+    background-color: rgba(252, 129, 129, 0.1);
+}
+
+.wishlist-btn.active-heart {
+    color: #fc8181 !important;
+    border-color: #fc8181 !important;
+    background-color: rgba(252, 129, 129, 0.2) !important;
+}
+
+.wishlist-btn.active-heart svg {
+    fill: #fc8181;
+}
+
+.add-to-cart-btn {
+    flex-grow: 1;
+    background-color: #2d3748;
+    border: 1px solid #4a5568;
+    border-radius: 8px;
+    color: #f3f4f6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    height: 48px;
+    transition: all 0.2s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #cbd5e0;
+    color: #1a202c;
+    border-color: #cbd5e0;
+}
+
+.add-to-cart-btn:active {
+    transform: scale(0.98);
+}
+
+/* Off-Screen Slide Panel Drawers Modules Styling */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 350px;
+    height: 100%;
+    background-color: #1a202c;
+    border-left: 1px solid #4a5568;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+    z-index: 3000;
+    transition: right 0.3s ease;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.cart-sidebar.open-drawer {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #4a5568;
+    padding-bottom: 15px;
+}
+
+#close-cart {
+    background: transparent;
+    border: none;
+    color: #cbd5e0;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.cart-items-list {
+    margin-top: 20px;
+    overflow-y: auto;
+    height: calc(100% - 80px);
+}
+
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #2d3748;
+}
+
+.empty-msg {
+    color: #a0aec0;
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Toast System Graphic Parameters */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #48bb78;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(20px);
     transition: all 0.3s ease;
+    z-index: 4000;
+    pointer-events: none;
+}
+
+.toast.show-toast {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Light Mode Environment Structural Overrides Global System */
+body.light-mode {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+body.light-mode h2 {
+    color: #0f172a;
+}
+
+body.light-mode nav ul {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+body.light-mode nav ul li a {
+    color: #475569;
+}
+
+body.light-mode nav ul li a:hover {
+    color: #0f172a;
+}
+
+body.light-mode #theme-toggle {
+    color: #475569;
+}
+
+body.light-mode #theme-toggle:hover {
+    color: #0f172a;
+}
+
+body.light-mode #searchbar {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e0;
+}
+
+body.light-mode .product-card {
+    background-color: #ffffff;
+    border-color: #e2e8f0;
+}
+
+body.light-mode .product-card:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    border-color: #cbd5e0;
+}
+
+body.light-mode .product-info h3 {
+    color: #0f172a;
+}
+
+body.light-mode .product-info .price {
+    color: #dd6b20;
+}
+
+body.light-mode .wishlist-btn {
+    border-color: #cbd5e0;
+    color: #718096;
+}
+
+body.light-mode .add-to-cart-btn {
+    background-color: #f1f5f9;
+    border-color: #cbd5e0;
+    color: #0f172a;
+}
+
+body.light-mode .add-to-cart-btn:hover {
+    background-color: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+}
+
+body.light-mode .cart-sidebar {
+    background-color: #ffffff;
+    border-left-color: #e2e8f0;
+}
+
+body.light-mode .cart-item-row {
+    border-bottom-color: #e2e8f0;
+    color: #0f172a;
+}
+
+body.light-mode #cart {
+    background: #ffffff;
+    color: #475569;
+    border-color: #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode #cart:hover {
+    color: #0f172a;
+    border-color: #cbd5e0;
 }
